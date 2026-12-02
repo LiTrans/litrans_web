@@ -272,6 +272,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.2; margin: 0; }
 .site-footer { background: var(--ink); color: #E6F4F4; }
 .site-footer a { color: var(--aqua); }
 .site-footer a:hover { color: #fff; }
+.site-footer .btn-primary, .site-footer .btn-primary:hover { color: var(--ink); }
 .footer-main { display: flex; flex-wrap: wrap; gap: 48px; padding: 72px 0 40px; }
 .footer-join { flex: 2 1 380px; min-width: 0; }
 .footer-join h2 { font-size: 32px; color: #fff; margin-bottom: 14px; }
