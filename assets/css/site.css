@@ -174,10 +174,13 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.2; margin: 0; }
 /* ---------- News ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
 .card {
-  display: flex; flex-direction: column; background: #fff; color: var(--ink);
+  position: relative; display: flex; flex-direction: column; background: #fff; color: var(--ink);
   border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
 }
-.card:hover { text-decoration: none; color: var(--ink); border-color: var(--aqua); }
+.card:hover, .card:focus-within { border-color: var(--aqua); }
+.card-link { color: var(--ink); }
+.card-link::after { content: ""; position: absolute; inset: 0; }  /* whole card is clickable */
+.card-link:hover { color: var(--teal); text-decoration: none; }
 .card img { width: 100%; height: 220px; object-fit: cover; display: block; background: var(--aqua-tint); }
 .card-noimg { height: 8px; background: var(--aqua); }
 .card-body { padding: 20px 22px 24px; }

@@ -8,10 +8,10 @@
   {{- with findRE `!\[[^\]]*\]\([^)\s]+` .RawContent 1 -}}{{- $img = replaceRE `^.*\(` "" (index . 0) -}}{{- end -}}
 {{- end -}}
 {{- if and $img (hasPrefix $img "../") -}}{{- $img = printf "/%s/%s" .Section (strings.TrimPrefix "../" $img) -}}{{- end -}}
-<a class="card" href="{{ .RelPermalink }}">
+<article class="card">
   {{ with $img }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ else }}<div class="card-noimg"></div>{{ end }}
   <div class="card-body">
     <div class="card-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></div>
-    <h3>{{ .Title | markdownify }}</h3>
+    <h3><a class="card-link" href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></h3>
   </div>
-</a>
+</article>
