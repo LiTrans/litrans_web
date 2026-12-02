@@ -1,0 +1,12 @@
+{{- /* News card. Uses front matter `image` if set, otherwise the first image in the post. */ -}}
+{{- $img := .Params.image -}}
+{{- if not $img -}}
+  {{- with findRE `<img[^>]+src="[^"]+"` .Content 1 -}}{{- $img = replaceRE `(?s).*src="([^"]+)".*` "$1" (index . 0) -}}{{- end -}}
+{{- end -}}
+<a class="card" href="{{ .RelPermalink }}">
+  {{ with $img }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ else }}<div class="card-noimg"></div>{{ end }}
+  <div class="card-body">
+    <div class="card-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></div>
+    <h3>{{ .Title | markdownify }}</h3>
+  </div>
+</a>

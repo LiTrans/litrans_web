@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{- $bib := .Params.bibliography | default "" -}}
+{{- $cite := $bib -}}
+{{- with findRE `\*\*[^*]+\*\*` $bib 1 }}{{ $cite = replaceRE `\*\*[^*]+\*\*\.?\s*` "" $bib }}{{ end -}}
+{{ partial "page-head.html" (dict "eyebrow" "Publication" "title" (partial "title.html" .) "meta" $cite) }}
+<section class="section">
+  <div class="wrap two-col">
+    <article class="main prose">
+      <div class="pub-links pub-links-lg">
+        {{ with .Params.link }}<a class="chip" href="{{ . }}">Read the paper</a>{{ end }}
+        {{ with .Params.arxiv }}<a class="chip" href="{{ . }}">arXiv preprint</a>{{ end }}
+        {{ partial "bibtex.html" . }}
+      </div>
+      {{ with .Params.abstract }}
+      <h2>Abstract</h2>
+      <p>{{ . | markdownify }}</p>
+      {{ end }}
+      {{ .Content }}
+    </article>
+    {{ with .Params.preview }}
+    <aside class="side">
+      <img class="pub-cover-lg" src="{{ printf "publications/images/%s" . | relURL }}" alt="">
+    </aside>
+    {{ end }}
+  </div>
+  <div class="wrap">
+    <nav class="pager" aria-label="Publications">
+      <a href="{{ "publications/" | relURL }}">← All publications</a>
+    </nav>
+  </div>
+</section>
+{{ end }}

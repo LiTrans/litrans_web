@@ -1,0 +1,13 @@
+{{- /* Expandable BibTeX block with a copy button. Context: a publications page.
+       Reads content/publications/bibtex/<bibtex>. */ -}}
+{{- with .Params.bibtex -}}
+{{- with readFile (printf "publications/bibtex/%s" .) -}}
+<details class="cite">
+  <summary class="chip">Cite (BibTeX)</summary>
+  <div class="cite-box">
+    <pre><code>{{ . }}</code></pre>
+    <button class="chip" type="button" data-copy>Copy</button>
+  </div>
+</details>
+{{- end -}}
+{{- end -}}

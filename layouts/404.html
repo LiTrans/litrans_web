@@ -1,37 +1,9 @@
-<!DOCTYPE html>
-<html lang="{{ with .Site.LanguageCode }}{{ . }}{{ else }}en-US{{ end }}">
-
-{{ partial "head.html" . }}
-
-<body id="page-top" class="index">
-  {{ partial "nav.html" . }}
-
-  {{ "<!-- 404 -->" | safeHTML }}
-  <header class="four-o-four">
-    <div class="container">
-      <div class="intro-text">
-        <div class="intro-heading">Page not found</div>
-
-        {{ with .Site.Params.error404 }}
-        <div class="intro-lead-in">{{ .heading | markdownify }}</div>
-
-        <div class="intro-lead-in">{{ .text | markdownify }}
-          <a href="{{ .Site.BaseURL }}" class="alt"> this page</a>
-        </div>
-        {{ else }}
-        <div class="intro-lead-in">Requested page could not be found.</div>
-        <div class="intro-lead-in">You can always go back to our main <a href="{{ .Site.BaseURL }}">page</a>.</div>
-        {{ end }}
-
-      </div>
-    </div>
-  </header>
-
-  {{ if .Site.Params.footer.enable }}
-  {{ partial "footer.html" . }}
-  {{ end }}
-
-  {{ partial "js.html" . }}
-</body>
-
-</html>
+{{ define "main" }}
+{{ partial "page-head.html" (dict "eyebrow" "404" "title" "Page not found" "lede" "The page you were looking for has moved or no longer exists.") }}
+<section class="section">
+  <div class="wrap hero-actions">
+    <a class="btn btn-primary" href="{{ "/" | relURL }}">Go to the homepage</a>
+    <a class="btn btn-outline" href="{{ "publications/" | relURL }}">Browse publications</a>
+  </div>
+</section>
+{{ end }}

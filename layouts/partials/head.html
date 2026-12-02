@@ -1,44 +1,29 @@
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {{ with .Site.Params.description }}
-  <meta name="description" content="{{ . }}">{{ end }}
-  {{ with .Site.Params.name }}
-  <meta name="author" content="{{ . }}">{{ end }}
+  {{- $title := partial "title.html" . }}
+  {{- $desc := .Site.Params.description }}
+  {{- if eq .Kind "page" }}{{ with .Params.description }}{{ $desc = . }}{{ else }}{{ with .Params.abstract }}{{ $desc = . | truncate 200 }}{{ end }}{{ end }}{{ end }}
+  {{- if eq .Kind "section" }}{{ with index .Site.Params.sections .Section }}{{ with .lede }}{{ $desc = . | markdownify | plainify }}{{ end }}{{ end }}{{ end }}
+  <title>{{ if .IsHome }}{{ .Site.Title }} · {{ .Site.Params.hero.heading }}{{ else }}{{ $title | plainify }} · {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ $desc | plainify }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Params.hero.heading }}{{ else }}{{ $title | plainify }}{{ end }}">
+  <meta property="og:description" content="{{ $desc | plainify }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="{{ if eq .Kind "page" }}article{{ else }}website{{ end }}">
+  <meta property="og:image" content="{{ printf "img/logos/%s" .Site.Params.logo | absURL }}">
   {{ hugo.Generator }}
-  <title>{{ .Title }}{{ if not .IsHome }} &middot; {{ .Site.Title }}{{ end }}</title>
-  {{ "<!-- Stylesheets -->" | safeHTML }}
-  <link href="{{ "plugins/animate-css/animate.css" |absURL}}" rel="stylesheet">
-  <link href="{{ "css/bootstrap-v3.3.7/bootstrap.min.css" | absURL }}" rel="stylesheet">
-  <link href="{{ "css/agency.css" | absURL }}" rel="stylesheet">
-  <link href="{{ "css/materialize.css" | absURL }}" rel="stylesheet">
-  <link href="{{ "css/jquery.form-validator-v2.3.44/theme-default.min.css" | absURL }}" rel="stylesheet">
 
-  {{ range .Site.Params.custom_css }}
-  <link rel="stylesheet" href="{{ . | absURL }}">
-  {{ end }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  {{ $css := resources.Get "css/site.css" | resources.Minify | resources.Fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
-  {{ "<!-- Custom Fonts -->" | safeHTML }}
-  <link href="{{ "plugins/fontawesome-free/css/all.min.css" | absURL }}" rel="stylesheet" type="text/css">
+  {{ with .Site.Params.favicon }}<link rel="icon" href="{{ . | relURL }}">{{ end }}
+  {{ if eq .Section "news" }}{{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ $.Site.Title }} news">{{ end }}{{ end }}
 
-  {{ with not .Site.Params.disableFonts }}
-  <link href="//fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-  <link href="//fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet" type="text/css">
-  <link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet"
-    type="text/css">
-  <link href="//fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css">
-  {{ end }}
-
-  {{ with .Site.Params.favicon }}
-  <link rel="shortcut icon" type="image/x-icon" href="{{ . | absURL }}">
-  <link rel="icon" type="image/x-icon" href="{{ . | absURL }}">
-  {{ end }}
-
-  {{ "<!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->" | safeHTML }}
-  {{ "<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->" | safeHTML }}
-  {{ "<!--[if lt IE 9]>" | safeHTML }}
-  <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-  <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-  {{ "<![endif]-->" | safeHTML }}
+  {{ partial "analytics.html" . }}
 </head>

@@ -1,0 +1,10 @@
+{{- /* Title band for inner pages.
+       Call with: dict "title" … "eyebrow" … "lede" … "meta" … (all optional except title) */ -}}
+<header class="page-head">
+  <div class="wrap">
+    {{ with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .title | markdownify }}</h1>
+    {{ with .lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+    {{ with .meta }}<p class="meta">{{ . | markdownify }}</p>{{ end }}
+  </div>
+</header>

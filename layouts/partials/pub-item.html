@@ -1,0 +1,31 @@
+{{- /* One publication row. Context: a publications page.
+       Splits `bibliography` ("Authors, YEAR. **Title**. Venue.") into its parts;
+       if it doesn't follow that pattern, the whole string is shown as written. */ -}}
+{{- $bib := .Params.bibliography | default "" -}}
+{{- $title := "" -}}{{- $authors := "" -}}{{- $venue := "" -}}{{- $year := "" -}}
+{{- with findRE `\*\*[^*]+\*\*` $bib 1 -}}
+  {{- $title = replaceRE `\*\*` "" (index . 0) -}}
+  {{- $parts := split $bib (index . 0) -}}
+  {{- $head := trim (index $parts 0) " \n" -}}
+  {{- with findRE `(19|20)\d{2}` $head -}}{{- $year = index . (sub (len .) 1) -}}{{- end -}}
+  {{- $authors = replaceRE `,?\s*(19|20)\d{2}[a-z]?\.?\s*$` "" $head -}}
+  {{- if gt (len $parts) 1 -}}{{- $venue = trim (index $parts 1) " .\n" -}}{{- end -}}
+{{- end -}}
+{{- if not $year -}}{{- $year = .Date.Format "2006" -}}{{- end -}}
+<li class="pub">
+  {{ with .Params.preview }}<img class="pub-cover" src="{{ printf "publications/images/%s" . | relURL }}" alt="" width="72" height="96" loading="lazy">{{ end }}
+  <div class="pub-body">
+    {{ if $title }}
+    <div class="pub-meta"><strong>{{ $year }}</strong>{{ with $venue }} · {{ . | markdownify }}{{ end }}</div>
+    <h3 class="pub-title"><a href="{{ .RelPermalink }}">{{ $title | markdownify }}</a></h3>
+    {{ with $authors }}<p class="pub-cite">{{ . | markdownify }}</p>{{ end }}
+    {{ else }}
+    <p class="pub-cite">{{ $bib | markdownify }}</p>
+    {{ end }}
+    <div class="pub-links">
+      {{ with .Params.link }}<a class="chip" href="{{ . }}">Paper</a>{{ end }}
+      {{ with .Params.arxiv }}<a class="chip" href="{{ . }}">arXiv</a>{{ end }}
+      {{ partial "bibtex.html" . }}
+    </div>
+  </div>
+</li>

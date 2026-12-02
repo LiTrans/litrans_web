@@ -1,33 +1,10 @@
-<!DOCTYPE html>
-<html lang="{{ with .Site.LanguageCode }}{{ . }}{{ else }}en-US{{ end }}">
-
-{{ partial "head.html" . }}
-
-<body class="index">
-	{{ partial "nav.html" . }}
-
-	<section id="single-default">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2" id="{{ .Type }}">
-					{{ .Content }}
-				</div>
-			</div>
-			<div class="all-post text-center">
-				<a class="btn btn-primary" href="/">Home</a>
-			</div>
-		</div>
-	</section>
-
-	<!-- {{ if .Site.Params.contact.enable }}
-			{{ partial "contact.html" . }}
-		{{ end }} -->
-
-	{{ if .Site.Params.footer.enable }}
-	{{ partial "footer.html" . }}
-	{{ end }}
-
-	{{ partial "js.html" . }}
-</body>
-
-</html>
+{{ define "main" }}
+{{ partial "page-head.html" (dict "title" (partial "title.html" .)) }}
+<section class="section">
+  <div class="wrap">
+    <article class="prose">
+      {{ .Content }}
+    </article>
+  </div>
+</section>
+{{ end }}

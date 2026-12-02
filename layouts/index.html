@@ -1,45 +1,114 @@
-<!DOCTYPE html>
-<html lang="{{ with .Site.LanguageCode }}{{ . }}{{ else }}en-US{{ end }}">
+{{ define "main" }}
+{{- $pubs := where .Site.RegularPages "Type" "publications" -}}
+{{- $news := where .Site.RegularPages "Type" "news" -}}
+{{- $team := where .Site.RegularPages "Type" "team" -}}
+{{- $alumni := where $team "Params.role" "alumni" -}}
+{{- $themes := where (where .Site.RegularPages "Type" "projects") "Params.featured" true -}}
+{{- $s := .Site.Params.sections -}}
+{{- $h := .Site.Params.hero -}}
 
-{{ partial "head.html" . }}
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow">{{ $h.eyebrow }}</p>
+      <h1>{{ $h.heading }}</h1>
+      <p class="lede">{{ $h.tagline }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ "projects/" | relURL }}">Explore our research</a>
+        <a class="btn btn-outline" href="{{ "publications/" | relURL }}">Publications</a>
+      </div>
+      <div class="stats">
+        {{- $np := len $pubs }}{{ $na := len $alumni }}
+        <div><div class="stat-num">{{ if ge $np 20 }}{{ mul (div $np 10) 10 }}+{{ else }}{{ $np }}{{ end }}</div><div class="stat-label">publications</div></div>
+        <div><div class="stat-num">{{ if ge $na 20 }}{{ mul (div $na 10) 10 }}+{{ else }}{{ $na }}{{ end }}</div><div class="stat-label">alumni in academia &amp; industry</div></div>
+        <div><div class="stat-num">{{ len $themes }}</div><div class="stat-label">research themes</div></div>
+      </div>
+    </div>
+    {{ with resources.Get $h.image }}
+    {{ $img := .Resize "1600x q78" }}
+    <figure class="hero-figure">
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $h.imageAlt }}">
+      {{ with $h.imageCaption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{ end }}
+  </div>
+</section>
 
-<body id="page-top" class="index">
-  {{ partial "nav.html" . }}
-  {{ partial "hero.html" . }}
+{{ with $s.projects }}
+<section class="section section-tint section-ruled" id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">{{ .eyebrow }}</p><h2>{{ .title }}</h2></div>
+      <a class="more" href="{{ "projects/" | relURL }}">All projects →</a>
+    </div>
+    <div class="themes">
+      {{- range $i, $p := $themes }}
+      <a class="theme" href="{{ $p.RelPermalink }}">
+        <span class="theme-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+        <h3>{{ $p.Title | markdownify }}</h3>
+        {{ with $p.Params.description }}<p>{{ . | markdownify }}</p>{{ end }}
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}
 
-  {{ if .Site.Params.projects.enable }}
-  {{ partial "projects.html" . }}
-  {{ end }}
+{{ with $s.publications }}
+<section class="section" id="publications">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">{{ .eyebrow }}</p><h2>{{ .homeTitle | default .title }}</h2></div>
+      <a class="more" href="{{ "publications/" | relURL }}">All publications →</a>
+    </div>
+    <ul class="pubs">
+      {{- range first (.homeCount | default 4) $pubs }}
+      {{ partial "pub-item.html" . }}
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
 
-  {{ if .Site.Params.publication.enable }}
-  {{ partial "publications.html" . }}
-  {{ end }}
+{{ with $s.news }}
+<section class="section section-tint-2" id="news">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">{{ .eyebrow }}</p><h2>{{ .title }}</h2></div>
+      <a class="more" href="{{ "news/" | relURL }}">All news →</a>
+    </div>
+    <div class="cards">
+      {{- range first (.homeCount | default 3) $news }}
+      {{ partial "news-card.html" . }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}
 
-  {{ if .Site.Params.news.enable }}
-  {{ partial "news.html" . }}
-  {{ end }}
+{{ with $s.team }}
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="section-head section-head-tight">
+      <div><p class="eyebrow">{{ .eyebrow }}</p><h2>{{ .title }}</h2></div>
+    </div>
+    {{ with .lede }}<p class="intro">{{ . | markdownify }}</p>{{ end }}
+    {{ partial "team-groups.html" $ }}
+    <a class="more" href="{{ "team/" | relURL }}#alumni">Meet our alumni →</a>
+  </div>
+</section>
+{{ end }}
 
-  {{ if .Site.Params.team.enable }}
-  {{ partial "team.html" . }}
-  {{ end }}
-  
-  {{ if .Site.Params.clients_list.enable }}
-  {{ partial "clients.html" . }}
-  {{ end }}
-
-  {{ if .Site.Params.contact.enable }}
-  {{ partial "contact.html" . }}
-  {{ end }}
-
-  {{ if .Site.Params.footer.enable }}
-  {{ partial "footer.html" . }}
-  {{ end }}
-
-  {{ if .Site.Params.publication.enable }}
-  {{ partial "modals.html" . }}
-  {{ end }}
-
-  {{ partial "js.html" . }}
-</body>
-
-</html>
+{{ with .Site.Params.clients }}
+<section class="section section-compact section-ruled" aria-labelledby="partners-title">
+  <div class="wrap">
+    <h2 class="eyebrow eyebrow-muted" id="partners-title">Affiliations &amp; funding</h2>
+    <div class="partners">
+      {{- range . }}
+      <a href="{{ .link }}" title="{{ .name }}"><img src="{{ printf "img/logos/%s" .logo | relURL }}" alt="{{ .name }}" loading="lazy"></a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}

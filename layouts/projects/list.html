@@ -1,20 +1,17 @@
-<!DOCTYPE html>
-<html lang="{{ with .Site.LanguageCode }}{{ . }}{{ else }}en-US{{ end }}">
-
-{{ partial "head.html" . }}
-
-<body class="index">
-    {{ partial "nav.html" . }}
-    {{ partial "herono.html" . }}
-
-    {{ if .Site.Params.projects.enable }}
-    {{ partial "projects.html" . }}
-    {{ end }}
-
-    {{ if .Site.Params.footer.enable }}
-    {{ partial "footer.html" . }}
-    {{ end }}
-
-    {{ partial "js.html" . }}
-</body>
-</html>
+{{ define "main" }}
+{{- $s := .Site.Params.sections.projects -}}
+{{ partial "page-head.html" (dict "eyebrow" $s.eyebrow "title" $s.title "lede" $s.lede) }}
+<section class="section">
+  <div class="wrap">
+    <div class="themes">
+      {{- range $i, $p := .Pages }}
+      <a class="theme" href="{{ $p.RelPermalink }}">
+        <span class="theme-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+        <h2>{{ $p.Title | markdownify }}</h2>
+        {{ with $p.Params.description }}<p>{{ . | markdownify }}</p>{{ end }}
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}

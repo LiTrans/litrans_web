@@ -1,10 +1,8 @@
 ---
-title: "Terms and Conditions"
+title: "Terms and Conditions (\"Terms\")"
 draft: false
 type: misc
 ---
-
-# Terms and Conditions ("Terms")
 
 Please read these Terms and Conditions ("Terms", "Terms and Conditions")
 carefully before using the (website url) website (the "Service")
