@@ -1,0 +1,15 @@
+{{- /* Returns the display title of a page. Team pages use `name`; publications
+       take the **bold** title out of `bibliography`. */ -}}
+{{- $t := .Title -}}
+{{- if eq .Kind "page" -}}
+  {{- if eq .Type "team" -}}
+    {{- with .Params.name -}}{{- $t = . -}}{{- end -}}
+  {{- else if eq .Type "publications" -}}
+    {{- with .Params.bibliography -}}
+      {{- with findRE `\*\*[^*]+\*\*` . 1 -}}{{- $t = replaceRE `\*\*` "" (index . 0) -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if eq .Kind "section" -}}
+  {{- with index .Site.Params.sections .Section -}}{{- $t = .title -}}{{- end -}}
+{{- end -}}
+{{- return $t -}}

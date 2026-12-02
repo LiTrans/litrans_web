@@ -1,0 +1,18 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ .Site.Title }} home">
+      <img src="{{ printf "img/logos/%s" .Site.Params.logo | relURL }}" alt="{{ .Site.Title }}" width="56" height="56">
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {{- $here := . }}
+      {{- $section := printf "/%s/" .Section }}
+      {{- range .Site.Menus.main }}
+      <a href="{{ .URL | relURL }}"{{ if or (eq $section .URL) (eq $here.RelPermalink .URL) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      {{ with .Site.Params.join }}<a class="btn btn-primary" href="#join">{{ .button }}</a>{{ end }}
+    </nav>
+  </div>
+</header>

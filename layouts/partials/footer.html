@@ -1,19 +1,28 @@
-{{ "<!-- Footer section -->" | safeHTML }}
-<footer>
-  <div class="container">
-    <div class="row flexbox flexbox-center">
-      <div class="col-md-12">
-        <ul class="list-inline quicklinks">
-
-          {{ range .Site.Params.footer.quicklinks }}
-          <li>{{ if .link }}
-            <a href="{{ .link }}">{{ .text | markdownify }}</a>{{ else }}{{ .text | markdownify }}{{ end }}</li> |
-          {{ end }}
-          <li>
-            <span class="copyright">{{ with .Site.Params.footer.copyright }}{{ . | markdownify }}{{ end }}</span>
-          </li>
-        </ul>
+{{ $c := .Site.Params.contact }}
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-main">
+      {{ with .Site.Params.join }}
+      <div class="footer-join" id="join">
+        <h2>{{ .title }}</h2>
+        <p>{{ .text | markdownify }}</p>
+        {{ with $c.email }}<a class="btn btn-primary" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
       </div>
+      {{ end }}
+      <div class="footer-col">
+        <h3>Visit</h3>
+        {{ with $c.address }}<p>{{ . | safeHTML }}</p>{{ end }}
+        {{ with $c.mapLink }}<p><a href="{{ . }}">Open in Maps →</a></p>{{ end }}
+      </div>
+      <div class="footer-col">
+        <h3>Connect</h3>
+        {{ with $c.phone }}<p>{{ . }}</p>{{ end }}
+        {{ with $c.links }}<p>{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</p>{{ end }}
+      </div>
+    </div>
+    <div class="footer-base">
+      <p>© {{ now.Year }} {{ .Site.Title }} · {{ .Site.Params.footer.copyright | markdownify }}</p>
+      <p>{{ range $i, $l := .Site.Params.footer.quicklinks }}{{ if $i }} · {{ end }}<a href="{{ $l.link | relURL }}">{{ $l.text }}</a>{{ end }}</p>
     </div>
   </div>
 </footer>

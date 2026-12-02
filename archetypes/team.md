@@ -1,8 +1,8 @@
 ---
 img : ""
-role: "" # leave blank
+role: "" # professor | postdoc | phd | masc | meng | other | alumni
 name : "" # your name
-position: "" # leave blank
+position: "" # e.g. "PhD Student"; for alumni, degree and year, e.g. "PhD, 2026"
 # enter your social media urls here, optional
 # social: 
 #  - github:

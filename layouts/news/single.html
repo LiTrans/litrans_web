@@ -1,31 +1,15 @@
-<!DOCTYPE html>
-<html lang="{{ with .Site.LanguageCode }}{{ . }}{{ else }}en-US{{ end }}">
-
-{{ partial "head.html" . }}
-
-<body class="index">
-	{{ partial "nav.html" . }}
-	{{ partial "herono.html" . }}
-
-	<section id="{{ .Type }}">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-8 col-lg-offset-2 align-center" id="{{ .Type }}">
-					<h2>{{ .Title | markdownify }}</h2>
-					<h5 class="report">{{ .Date.Format "January 02, 2006" }}</h5>
-					{{ .Content }}
-				</div>
-			</div>
-			{{ .Scratch.Set "label" "view all news" }}
-			{{ partial "pagenav.html" . }}
-		</div>
-	</section>
-
-	{{ if .Site.Params.footer.enable }}
-	{{ partial "footer.html" . }}
-	{{ end }}
-
-	{{ partial "js.html" . }}
-</body>
-
-</html>
+{{ define "main" }}
+{{ partial "page-head.html" (dict "eyebrow" "News" "title" .Title "meta" (.Date.Format "January 2, 2006")) }}
+<section class="section">
+  <div class="wrap">
+    <article class="prose">
+      {{ .Content }}
+    </article>
+    <nav class="pager" aria-label="More news">
+      {{ with .NextInSection }}<a href="{{ .RelPermalink }}">← {{ .Title | markdownify }}</a>{{ else }}<span></span>{{ end }}
+      <a href="{{ "news/" | relURL }}">All news</a>
+      {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title | markdownify }} →</a>{{ else }}<span></span>{{ end }}
+    </nav>
+  </div>
+</section>
+{{ end }}

@@ -1,48 +1,22 @@
-{{ $contact := .Site.Params.contact }}
-<!DOCTYPE html>
-<html lang="{{ with .Site.LanguageCode }}{{ . }}{{ else }}en-US{{ end }}">
-
-{{ partial "head.html" . }}
-
-<body class="index">
-  {{ partial "nav.html" . }}
-  <!-- {{ partial "hero.html" . }} -->
-  {{ partial "herono.html" . }}
-
-  <section id="contact" style="background-image: none; background-color: #fff;">
-    <div class="container">
-      <div class="row address-bar">
-        <div class="col-sm-6 text-left">
-          {{ with $contact.address }}
-          <h5>{{ $contact.addressTitle | markdownify }}</h5>
-          <p>{{ . | markdownify }}</p>
-          {{ end }}
-          {{ with $contact.phoneNumber }}
-          <p><i class="fas fa-phone img-icon-contact"></i>{{ . | markdownify }}</p>
-          {{ end }}
-          {{ with $contact.email }}
-          <p><i class="fas fa-envelope img-icon-contact"></i>{{ . | markdownify }}</p>
-          {{ end }}
-          {{ with $contact.twitter }}
-          <p>
-            <a href={{ $contact.twitter_url }}><i
-                class="fab fa-twitter img-icon-contact"></i>{{ . | markdownify }}</a>
-          </p>
-          {{ end }}
-        </div>
-        <div class="col-sm-6">
-          <div class="google-maps">
-            <iframe src={{ $contact.mapurl }} width="" height="" frameborder="1" style="border:0"
-              allowfullscreen></iframe>
-          </div>
-        </div>
+{{ define "main" }}
+{{ $c := .Site.Params.contact }}
+{{ partial "page-head.html" (dict "eyebrow" "Contact" "title" (.Title | default "Contact us")) }}
+<section class="section">
+  <div class="wrap two-col">
+    <div class="side">
+      <div class="side-card contact-card">
+        <h2>Office</h2>
+        {{ with $c.address }}<p>{{ . | safeHTML }}</p>{{ end }}
+        {{ with $c.phone }}<p>Phone: {{ . }}</p>{{ end }}
+        {{ with $c.email }}<p>Email: <a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+        {{ with $c.links }}<p>{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</p>{{ end }}
+        {{ with $c.mapLink }}<p><a href="{{ . }}">Open in Maps →</a></p>{{ end }}
       </div>
     </div>
-  </section>
-
-  {{ partial "footer.html" . }}
-
-  {{ partial "js.html" . }}
-</body>
-
-</html>
+    <div class="main">
+      {{ with $c.mapEmbed }}<iframe class="map" src="{{ . }}" title="Map of the lab's location" loading="lazy" allowfullscreen></iframe>{{ end }}
+      {{ with .Content }}<div class="prose stack-top">{{ . }}</div>{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

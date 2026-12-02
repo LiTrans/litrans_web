@@ -1,0 +1,6 @@
+{{- /* Team member tile. Context: a team page. */ -}}
+<a class="person" href="{{ .RelPermalink }}">
+  {{ with .Params.img }}<img src="{{ printf "team/images/%s" . | relURL }}" alt="" width="112" height="112" loading="lazy">{{ end }}
+  <span class="person-name">{{ .Params.name }}</span>
+  {{ with .Params.position }}<span class="person-role">{{ . }}</span>{{ end }}
+</a>

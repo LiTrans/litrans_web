@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "page-head.html" (dict "title" (partial "title.html" .)) }}
+<section class="section">
+  <div class="wrap prose">
+    {{ .Content }}
+    <ul>
+      {{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ partial "title.html" . | markdownify }}</a></li>{{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

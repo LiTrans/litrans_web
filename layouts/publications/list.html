@@ -1,85 +1,25 @@
-<!DOCTYPE html>
-<html lang="{{ with .Site.LanguageCode }}{{ . }}{{ else }}en-US{{ end }}">
-
-{{ partial "head.html" . }}
-
-<body class="index">
-  {{ partial "nav.html" . }}
-  {{ partial "herono.html" . }}
-
-  <section id="{{ .Type }}">
-    <div class="container">
-      {{"<!-- section title -->" | safeHTML}}
-      <!-- <div class="row">
-        <div class="col-lg-12 text-center">
-          <h2 class="section-heading">Publications</h2>
-          <h3 class="section-subheading text-muted">
-            {{ with .Site.Params.publication.subtitle }}{{ . | markdownify }}{{ end }}</h3>
-        </div>
-      </div> -->
-      {{"<!-- /section title -->" | safeHTML}}
-
-      {{ range (where .Site.RegularPages "Type" "publications").GroupByDate "2006" }}
-      <div class="row flexbox flexbox-center">
-        <div class="col-md-8">
-          <h2>{{ .Key }}</h2>
-          <hr />
-        </div>
-        {{ range .Pages }}
-        {{"<!-- single pub entry -->" | safeHTML}}
-        <article class="col-md-8 publication-item animatable fadeIn">
-          <div class="">
-            <div class="publication-thumbnail">
-              {{ $url := printf "publications/images/%s" .Params.preview }}
-              <img src="{{ $url | absURL }}" alt="">
-            </div>
-            <div class="publication-caption">
-              <p>{{ .Params.bibliography | markdownify }}</p>
-              <div>
-                {{ if and (isset .Params "arxiv") (ne .Params.arxiv "") }}
-                <a href={{ .Params.arxiv }}>[arxiv]</a>
-                {{ end }}
-                {{ if and (isset .Params "link") (ne .Params.link "") }}
-                <a href={{ .Params.link }}>[link]</a>
-                {{ end }}
-                {{ if and (isset .Params "bibtex") (ne .Params.bibtex "") }}
-                <a data-toggle="modal" data-target="#{{ .File.BaseFileName }}" href="">[bibtex]</a>
-                {{ end }}
-              </div>
-            </div>
-          </div>
-          <hr />
-        </article>
-        {{ partial "modals.html" . }}
-        {{"<!-- /single pub entry -->" | safeHTML}}
-        {{ end }}
-      </div>
-
-      {{ end }}
-
-      {{"<!-- section nav button -->" | safeHTML}}
-      <div class="row btn-navigate">
-        <div class="text-center">
-          <a class="btn btn-primary" href="/">Home</a>
-        </div>
-      </div>
-      {{"<!-- /section nav button -->" | safeHTML}}
-    </div>
-  </section>
-
-  <!-- {{ if .Site.Params.contact.enable }}
-  {{ partial "contact.html" . }}
-  {{ end }} -->
-
-  {{ if .Site.Params.footer.enable }}
-  {{ partial "footer.html" . }}
-  {{ end }}
-
-  {{ if .Site.Params.publication.enable }}
-  {{ partial "modals.html" . }}
-  {{ end }}
-
-  {{ partial "js.html" . }}
-</body>
-
-</html>
+{{ define "main" }}
+{{- $s := .Site.Params.sections.publications -}}
+{{- $pubs := where .Site.RegularPages "Type" "publications" -}}
+{{- /* Group by publication year (from `bibliography`), newest first */ -}}
+{{- $seen := newScratch -}}
+{{- range $pubs }}{{ $y := partial "pub-year.html" . }}{{ $seen.SetInMap "years" $y $y }}{{ end -}}
+{{- $years := sort ($seen.GetSortedMapValues "years") "value" "desc" -}}
+{{ partial "page-head.html" (dict "eyebrow" $s.eyebrow "title" $s.title "lede" $s.lede) }}
+<section class="section section-flush-top">
+  <div class="wrap">
+    <nav class="year-nav" aria-label="Jump to year">
+      {{ range $years }}<a class="chip" href="#y{{ . }}">{{ . }}</a>{{ end }}
+    </nav>
+    {{ range $years }}
+    {{- $y := . }}
+    <h2 class="year-head" id="y{{ $y }}">{{ $y }}</h2>
+    <ul class="pubs">
+      {{- range $pubs }}{{ if eq (partial "pub-year.html" .) $y }}
+      {{ partial "pub-item.html" . }}
+      {{- end }}{{ end }}
+    </ul>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

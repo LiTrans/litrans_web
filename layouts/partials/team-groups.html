@@ -1,0 +1,16 @@
+{{- /* Current members, grouped as defined in params.team.groups. Context: any page. */ -}}
+{{- $team := where .Site.RegularPages "Type" "team" -}}
+{{- range .Site.Params.team.groups -}}
+  {{- $group := . -}}
+  {{- $members := where $team "Params.role" "in" $group.roles -}}
+  {{- if $members }}
+<div class="group">
+  <h3 class="group-title">{{ $group.label }}</h3>
+  <div class="people">
+    {{- range $members }}
+    {{ partial "person.html" . }}
+    {{- end }}
+  </div>
+</div>
+  {{- end -}}
+{{- end -}}

@@ -4,7 +4,7 @@ date: 2020-08-20
 draft: false
 # description:
 ---
-{{< figure src="/team/images/img_3916.jpg" width="75%" >}}
+{{< figure src="/team/images/IMG_3916.jpg" width="75%" >}}
 
 
 <!--more-->

@@ -4,8 +4,6 @@ draft: false
 type: misc
 ---
 
-# Privacy Policy
-
 Effective date: December 18, 2018
 
 LITrans ("us", "we", or "our") operates the litrans.netlify.com website

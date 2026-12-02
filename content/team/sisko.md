@@ -1,6 +1,6 @@
 ---
 img: "sisko.png"
-role: professor
+role: other
 name: "Capt'n Sisko"
 position: Morale Officer
 social: # enter your social media urls here, optional

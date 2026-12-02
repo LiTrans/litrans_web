@@ -2,7 +2,7 @@
 title: "AI, Machine Learning & Mobility"
 draft: false
 featured: true # featured on front page
-description: "Developing contex-aware artificial intelligence for automated vehicles and interpretable machine learning for travel behaviour modelling."
+description: "Developing context-aware artificial intelligence for automated vehicles and interpretable machine learning for travel behaviour modelling."
 icon: "fas fa-brain"
 pi:
     - "[Bilal Farooq](/team/farooq-b)"
