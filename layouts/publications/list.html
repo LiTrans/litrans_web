@@ -1,18 +1,23 @@
 {{ define "main" }}
 {{- $s := .Site.Params.sections.publications -}}
-{{- $groups := (where .Site.RegularPages "Type" "publications").GroupByDate "2006" -}}
+{{- $pubs := where .Site.RegularPages "Type" "publications" -}}
+{{- /* Group by publication year (from `bibliography`), newest first */ -}}
+{{- $seen := newScratch -}}
+{{- range $pubs }}{{ $y := partial "pub-year.html" . }}{{ $seen.SetInMap "years" $y $y }}{{ end -}}
+{{- $years := sort ($seen.GetSortedMapValues "years") "value" "desc" -}}
 {{ partial "page-head.html" (dict "eyebrow" $s.eyebrow "title" $s.title "lede" $s.lede) }}
 <section class="section section-flush-top">
   <div class="wrap">
     <nav class="year-nav" aria-label="Jump to year">
-      {{ range $groups }}<a class="chip" href="#y{{ .Key }}">{{ .Key }}</a>{{ end }}
+      {{ range $years }}<a class="chip" href="#y{{ . }}">{{ . }}</a>{{ end }}
     </nav>
-    {{ range $groups }}
-    <h2 class="year-head" id="y{{ .Key }}">{{ .Key }}</h2>
+    {{ range $years }}
+    {{- $y := . }}
+    <h2 class="year-head" id="y{{ $y }}">{{ $y }}</h2>
     <ul class="pubs">
-      {{- range .Pages }}
+      {{- range $pubs }}{{ if eq (partial "pub-year.html" .) $y }}
       {{ partial "pub-item.html" . }}
-      {{- end }}
+      {{- end }}{{ end }}
     </ul>
     {{ end }}
   </div>

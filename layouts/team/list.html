@@ -16,7 +16,7 @@
     </div>
     {{ range .GroupByDate "2006" }}
     <div class="group">
-      <h3 class="group-title">{{ .Key }}</h3>
+      <h3 class="group-title">{{ if eq .Key "0001" }}Earlier{{ else }}{{ .Key }}{{ end }}</h3>
       <div class="people people-sm">
         {{- range .Pages }}
         <a class="person" href="{{ .RelPermalink }}">

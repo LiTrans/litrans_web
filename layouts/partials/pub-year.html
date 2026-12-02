@@ -1,0 +1,10 @@
+{{- /* Publication year: the last 4-digit year before the **title** in `bibliography`,
+       falling back to the page date. Used for both the label and the year grouping. */ -}}
+{{- $year := "" -}}
+{{- $bib := .Params.bibliography | default "" -}}
+{{- with findRE `\*\*[^*]+\*\*` $bib 1 -}}
+  {{- $head := index (split $bib (index . 0)) 0 -}}
+  {{- with findRE `(19|20)\d{2}` $head -}}{{- $year = index . (sub (len .) 1) -}}{{- end -}}
+{{- end -}}
+{{- if not $year -}}{{- $year = .Date.Format "2006" -}}{{- end -}}
+{{- return $year -}}

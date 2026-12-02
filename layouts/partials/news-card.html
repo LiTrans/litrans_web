@@ -1,8 +1,13 @@
-{{- /* News card. Uses front matter `image` if set, otherwise the first image in the post. */ -}}
+{{- /* News card. Image: front matter `image` if set, otherwise the first image in the
+       post's Markdown source (a figure shortcode or a ![](…) image). */ -}}
 {{- $img := .Params.image -}}
 {{- if not $img -}}
-  {{- with findRE `<img[^>]+src="[^"]+"` .Content 1 -}}{{- $img = replaceRE `(?s).*src="([^"]+)".*` "$1" (index . 0) -}}{{- end -}}
+  {{- with findRE `figure[^>]*?src="[^"]+"` .RawContent 1 -}}{{- $img = replaceRE `.*src="([^"]+)".*` "$1" (index . 0) -}}{{- end -}}
 {{- end -}}
+{{- if not $img -}}
+  {{- with findRE `!\[[^\]]*\]\([^)\s]+` .RawContent 1 -}}{{- $img = replaceRE `^.*\(` "" (index . 0) -}}{{- end -}}
+{{- end -}}
+{{- if and $img (hasPrefix $img "../") -}}{{- $img = printf "/%s/%s" .Section (strings.TrimPrefix "../" $img) -}}{{- end -}}
 <a class="card" href="{{ .RelPermalink }}">
   {{ with $img }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ else }}<div class="card-noimg"></div>{{ end }}
   <div class="card-body">

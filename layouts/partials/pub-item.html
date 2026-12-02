@@ -2,16 +2,15 @@
        Splits `bibliography` ("Authors, YEAR. **Title**. Venue.") into its parts;
        if it doesn't follow that pattern, the whole string is shown as written. */ -}}
 {{- $bib := .Params.bibliography | default "" -}}
-{{- $title := "" -}}{{- $authors := "" -}}{{- $venue := "" -}}{{- $year := "" -}}
+{{- $title := "" -}}{{- $authors := "" -}}{{- $venue := "" -}}
+{{- $year := partial "pub-year.html" . -}}
 {{- with findRE `\*\*[^*]+\*\*` $bib 1 -}}
   {{- $title = replaceRE `\*\*` "" (index . 0) -}}
   {{- $parts := split $bib (index . 0) -}}
   {{- $head := trim (index $parts 0) " \n" -}}
-  {{- with findRE `(19|20)\d{2}` $head -}}{{- $year = index . (sub (len .) 1) -}}{{- end -}}
   {{- $authors = replaceRE `,?\s*(19|20)\d{2}[a-z]?\.?\s*$` "" $head -}}
   {{- if gt (len $parts) 1 -}}{{- $venue = trim (index $parts 1) " .\n" -}}{{- end -}}
 {{- end -}}
-{{- if not $year -}}{{- $year = .Date.Format "2006" -}}{{- end -}}
 <li class="pub">
   {{ with .Params.preview }}<img class="pub-cover" src="{{ printf "publications/images/%s" . | relURL }}" alt="" width="72" height="96" loading="lazy">{{ end }}
   <div class="pub-body">
