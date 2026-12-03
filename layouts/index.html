@@ -18,7 +18,7 @@
         <a class="btn btn-outline" href="{{ "publications/" | relURL }}">Publications</a>
       </div>
       <div class="stats">
-        {{- $np := len $pubs }}{{ $na := len $alumni }}
+        {{- $np := 194 }}{{ $na := len $alumni }}
         <div><div class="stat-num">{{ if ge $np 20 }}{{ mul (div $np 10) 10 }}+{{ else }}{{ $np }}{{ end }}</div><div class="stat-label">publications</div></div>
         <div><div class="stat-num">{{ if ge $na 20 }}{{ mul (div $na 10) 10 }}+{{ else }}{{ $na }}{{ end }}</div><div class="stat-label">alumni in academia &amp; industry</div></div>
         <div><div class="stat-num">{{ len $themes }}</div><div class="stat-label">research themes</div></div>
