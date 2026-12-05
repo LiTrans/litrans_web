@@ -2,7 +2,7 @@
 title: "Quantum Computing for Mobility"
 draft: false
 featured: true
-weight: 5
+weight: 2
 description: "Quantum and hybrid quantum-classical methods for routing and delivery problems, and quantum models of how travellers make decisions."
 keywords:
     - quantum computing

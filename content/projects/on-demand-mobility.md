@@ -2,7 +2,7 @@
 title: "On-Demand Mobility & Automated Delivery"
 draft: false
 featured: true # featured on front page
-weight: 2      # order on the front page and the Research page
+weight: 5      # order on the front page and the Research page
 description: "On-demand transit, shared rides, and drones and delivery robots working together, from service design and ride-matching to the airspace they will fly in."
 keywords:
     - on-demand transit
