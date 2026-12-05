@@ -52,7 +52,7 @@ publishDir = "public"
   [params.sections.projects]
     eyebrow = "What we do"
     title = "Research themes"
-    lede = "Creating the cyber-physical future of urban mobility using intelligent technologies and mathematics."
+    lede = "Where we combine behavioural modelling, machine learning, simulation and immersive reality to shape how cities move."
   [params.sections.publications]
     eyebrow = "Output"
     title = "Publications"

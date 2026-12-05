@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $pi := "" -}}
 {{- with .Params.pi }}{{ $pi = printf "**Principal investigators:** %s" (delimit . ", ") }}{{ end -}}
-{{ partial "page-head.html" (dict "eyebrow" "Research theme" "title" .Title "lede" .Params.description "meta" $pi) }}
+{{ partial "page-head.html" (dict "eyebrow" (cond (eq .Params.featured true) "Research theme" "Earlier project") "title" .Title "lede" .Params.description "meta" $pi) }}
 <section class="section">
   <div class="wrap two-col">
     <article class="main prose">

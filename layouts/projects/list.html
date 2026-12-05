@@ -1,10 +1,12 @@
 {{ define "main" }}
 {{- $s := .Site.Params.sections.projects -}}
+{{- $current := where .Pages "Params.featured" true -}}
+{{- $earlier := where .Pages "Params.featured" "!=" true -}}
 {{ partial "page-head.html" (dict "eyebrow" $s.eyebrow "title" $s.title "lede" $s.lede) }}
 <section class="section">
   <div class="wrap">
     <div class="themes">
-      {{- range $i, $p := .Pages }}
+      {{- range $i, $p := $current }}
       <a class="theme" href="{{ $p.RelPermalink }}">
         <span class="theme-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
         <h2>{{ $p.Title | markdownify }}</h2>
@@ -14,4 +16,21 @@
     </div>
   </div>
 </section>
+{{ with $earlier }}
+<section class="section section-tint section-ruled">
+  <div class="wrap">
+    <div class="section-head section-head-tight">
+      <div><p class="eyebrow">Archive</p><h2>Earlier projects</h2></div>
+    </div>
+    <ul class="archive-list">
+      {{- range . }}
+      <li>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></h3>
+        {{ with .Params.description }}<p>{{ . | markdownify }}</p>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
 {{ end }}

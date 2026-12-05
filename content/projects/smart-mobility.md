@@ -1,7 +1,7 @@
 ---
 title: "Sustainable Smart Mobility"
 draft: false
-featured: true # featured on front page
+featured: false # earlier project, listed under "Earlier projects"
 description: "Distributed traffic management system with application in CAV routing, advanced on-demand transit, traffic management, & system optimization."
 icon: "fas fa-car"
 pi:

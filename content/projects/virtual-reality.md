@@ -1,7 +1,7 @@
 ---
 title: "Virtual Reality based Digital Twin"
 draft: false
-featured: true # featured on front page
+featured: false # earlier project, listed under "Earlier projects"
 description: "Virtual Immersive Reality Environment (VIRE) for travel behaviour experiments."
 icon: "fas fa-vr-cardboard"
 pi:
