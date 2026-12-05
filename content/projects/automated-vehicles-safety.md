@@ -2,7 +2,7 @@
 title: "Automated Vehicles & Road Safety"
 draft: false
 featured: true
-weight: 5
+weight: 4
 description: "How automated vehicles should perceive, predict and share the road with people, and how to measure safety before crashes happen."
 keywords:
     - autonomous vehicles
