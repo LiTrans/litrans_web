@@ -1,7 +1,7 @@
 ---
 title: "AI, Machine Learning & Mobility"
 draft: false
-featured: true # featured on front page
+featured: false # earlier project, listed under "Earlier projects"
 description: "Developing context-aware artificial intelligence for automated vehicles and interpretable machine learning for travel behaviour modelling."
 icon: "fas fa-brain"
 pi:

@@ -1,7 +1,7 @@
 ---
 title: "UrbanFlux, Sensing, & IoT"
 draft: false
-featured: true # featured on front page
+featured: false # earlier project, listed under "Earlier projects"
 description: "Ubiquitous sensors network for sensing multimodal traffic in real-time for complete streets."
 icon: "fas fa-city"
 pi:

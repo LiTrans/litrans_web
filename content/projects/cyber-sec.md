@@ -1,7 +1,7 @@
 ---
 title: "Resilience, Cybersecurity, & Privacy"
 draft: false
-featured: true # featured on front page
+featured: false # earlier project, listed under "Earlier projects"
 description: "Digital and physical resilience of emerging transportation systems with a focus on cyber-security, privacy, and climate change."
 icon: "fas fa-user-shield"
 pi:
