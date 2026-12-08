@@ -111,4 +111,16 @@
   </div>
 </section>
 {{ end }}
+
+{{ with .Site.Params.contact.mapEmbed }}
+<section class="section section-tint" id="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">Find us</p><h2 id="visit-title">Visit the lab</h2></div>
+      <a class="more" href="{{ "contact/" | relURL }}">Contact →</a>
+    </div>
+  </div>
+  {{ partial "visit.html" $ }}
+</section>
+{{ end }}
 {{ end }}
