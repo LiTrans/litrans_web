@@ -1,4 +1,4 @@
-# Pins the Hugo version Netlify builds with (the live site reports 0.59.0).
+# Pins the Hugo version Netlify builds with.
 # Change this deliberately, and check the deploy preview, when upgrading Hugo.
 [build.environment]
-  HUGO_VERSION = "0.59.0"
+  HUGO_VERSION = "0.171.2"
