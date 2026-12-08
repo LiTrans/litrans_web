@@ -11,5 +11,5 @@ Kinga Surma, Parliamentary Assistant, Ministry of Transportation, Ontario met wi
 
 Students presented their work to Kinga Surma, Parliamentary Assistant, Ministry of Transportation, Ontario
 
-{{< tweet 1100467847199899648 >}}
+[View the post on X](https://x.com/i/status/1100467847199899648)
 

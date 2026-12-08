@@ -1,8 +1,9 @@
 # LiTrans website — Hugo configuration
-# Built on Netlify with Hugo 0.59.0 (pinned in netlify.toml).
+# Built on Netlify with Hugo 0.171.2 (pinned in netlify.toml). Layouts use the
+# template structure introduced in Hugo 0.146 (layouts/_partials, no _default).
 
 baseurl = "/"
-languageCode = "en-us"
+locale = "en-us"
 title = "LiTrans"
 publishDir = "public"
 

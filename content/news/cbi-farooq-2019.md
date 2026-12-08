@@ -5,7 +5,7 @@ draft: false
 # turn off descriptiom to use short codes {{< >}}
 # description:
 ---
-{{< tweet 1112707578235142144 >}}
+[View the post on X](https://x.com/i/status/1112707578235142144)
 <!--more-->
 
 

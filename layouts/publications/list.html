@@ -2,9 +2,9 @@
 {{- $s := .Site.Params.sections.publications -}}
 {{- $pubs := where .Site.RegularPages "Type" "publications" -}}
 {{- /* Group by publication year (from `bibliography`), newest first */ -}}
-{{- $seen := newScratch -}}
-{{- range $pubs }}{{ $y := partial "pub-year.html" . }}{{ $seen.SetInMap "years" $y $y }}{{ end -}}
-{{- $years := sort ($seen.GetSortedMapValues "years") "value" "desc" -}}
+{{- $years := slice -}}
+{{- range $pubs }}{{ $years = $years | append (partial "pub-year.html" .) }}{{ end -}}
+{{- $years = sort (uniq $years) "value" "desc" -}}
 {{ partial "page-head.html" (dict "eyebrow" $s.eyebrow "title" $s.title "lede" $s.lede) }}
 <section class="section section-flush-top">
   <div class="wrap">

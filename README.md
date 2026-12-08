@@ -2,7 +2,7 @@
 
 Source for [litrans.ca](https://litrans.ca), the website of the Laboratory of Innovations in Transportation at Toronto Metropolitan University.
 
-The site is built with [Hugo](https://gohugo.io) **0.59.0** (pinned in `netlify.toml`) and deployed by Netlify on every push to `master`. Every pull request gets a Netlify deploy preview, so you can check your change before it goes live.
+The site is built with [Hugo](https://gohugo.io) **0.171.2** (pinned in `netlify.toml`) and deployed by Netlify on every push to `master`. Every pull request gets a Netlify deploy preview, so you can check your change before it goes live.
 
 ## Adding content
 
@@ -38,7 +38,7 @@ Headings, the hero, section intros, contact details, the "Work with us" block, p
 
 ## Running it locally
 
-Install Hugo 0.59.0 (the version Netlify uses), then:
+Install Hugo 0.171.2 or newer (Netlify uses the version pinned in `netlify.toml`), then:
 
 ```sh
 hugo server
@@ -57,10 +57,10 @@ and open http://localhost:1313. Google Analytics is not loaded during `hugo serv
 │   └── img/hero.jpg   homepage photo (resized by Hugo at build time)
 ├── content/           all site content (news, projects, publications, team)
 ├── layouts/
-│   ├── _default/      base page, generic pages, contact page
-│   ├── partials/      header, footer, publication row, team groups, …
-│   ├── news/ projects/ publications/ team/   section list + single pages
-│   └── index.html     homepage
+│   ├── baseof.html    base page; single.html, list.html, contact.html, 404.html beside it
+│   ├── home.html      homepage
+│   ├── _partials/     header, footer, publication row, team groups, …
+│   └── news/ projects/ publications/ team/   section list + single pages
 ├── netlify.toml       Netlify build settings (Hugo version)
 ├── static/            files copied as-is (logos, favicon, Netlify _redirects)
 └── config.toml        site configuration and text
