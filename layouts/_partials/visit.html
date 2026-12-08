@@ -1,0 +1,18 @@
+{{- /* Office details + embedded map. Used on the homepage and the Contact page.
+       Everything comes from [params.contact] in config.toml. */ -}}
+{{- $c := site.Params.contact -}}
+<div class="wrap two-col">
+  <div class="side">
+    <div class="side-card contact-card">
+      <h2>Office</h2>
+      {{ with $c.address }}<p>{{ . | safeHTML }}</p>{{ end }}
+      {{ with $c.phone }}<p>Phone: {{ . }}</p>{{ end }}
+      {{ with $c.email }}<p>Email: <a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+      {{ with $c.links }}<p>{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</p>{{ end }}
+      {{ with $c.mapLink }}<p><a href="{{ . }}">Open in Maps →</a></p>{{ end }}
+    </div>
+  </div>
+  <div class="main">
+    {{ with $c.mapEmbed }}<iframe class="map" src="{{ . }}" title="Map of the lab's location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>{{ end }}
+  </div>
+</div>
