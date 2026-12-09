@@ -1,7 +1,8 @@
 ---
 img: "nicole.png"
 role: alumni
-date: 2024-09-06
+date: 2026-09-01
+# date: 2024-09-06
 # date: 2023-08-24
 name : "Nicole Fischer" #name
 position: "MEng Student" 
