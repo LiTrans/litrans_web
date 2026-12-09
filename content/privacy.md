@@ -6,7 +6,7 @@ type: misc
 
 Effective date: December 18, 2018
 
-LITrans ("us", "we", or "our") operates the litrans.netlify.com website
+LiTrans ("us", "we", or "our") operates the litrans.netlify.com website
 (hereinafter referred to as the "Service").
 
 This page informs you of our policies regarding the collection, use, and
@@ -94,7 +94,7 @@ Examples of Cookies we use:
 
 ### Use of Data
 
-LITrans uses the collected data for various purposes:
+LiTrans uses the collected data for various purposes:
 
   * To provide and maintain the Service
   * To notify you about changes to our Service
@@ -120,7 +120,7 @@ process it there.
 Your consent to this Privacy Policy followed by your submission of such
 information represents your agreement to that transfer.
 
-LITrans will take all steps reasonably necessary to ensure that your data is
+LiTrans will take all steps reasonably necessary to ensure that your data is
 treated securely and in accordance with this Privacy Policy and no transfer of
 your Personal Data will take place to an organization or a country unless
 there are adequate controls in place including the security of your data and
@@ -130,7 +130,7 @@ other personal information.
 
 #### Legal Requirements
 
-LITrans may disclose your Personal Data in the good faith belief that such
+LiTrans may disclose your Personal Data in the good faith belief that such
 action is necessary to:
 
   * To comply with a legal obligation
