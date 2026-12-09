@@ -1,7 +1,8 @@
 ---
 img: "thomas.jpg"
 role: alumni
-date: 2024-08-06
+date: 2026-08-31
+# date: 2024-08-06
 # date: 2021-05-17
 name: Thomas Zhao
 position: MASc Student
