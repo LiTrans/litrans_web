@@ -1,5 +1,5 @@
 ---
-title: "Automated Vehicles & Road Safety"
+title: "Automated Vehicles & Vulnerable Road Users"
 draft: false
 featured: true
 weight: 4
