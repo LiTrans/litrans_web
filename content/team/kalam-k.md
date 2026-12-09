@@ -2,7 +2,8 @@
 img: "kimia.png"
 role: alumni
 name: "Kimia Kamal"
-date: 2020-12-30
+date: 2025-10-30
+# date: 2020-12-30
 position: "Postdoc Research Fellow" # PhD/MSc student, Professor, etc. leave blank if not applicable
 social: # enter your social media urls here, optional
   - github: ""
