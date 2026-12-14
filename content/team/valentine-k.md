@@ -23,8 +23,8 @@ interest:
 - Computer Graphics
 - Human-Computer Interaction
 # your research highlights here (awards, achievements, etc.), optional
-highlights: 
-- ""
+# highlights: 
+# - ""
 #  - "research_highlights_2"
 #  - "research_highlights_3" 
 # media headlines, newspaper articles etc..., optional
