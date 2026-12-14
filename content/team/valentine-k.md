@@ -1,8 +1,8 @@
 ---
-img : "def.jpeg"
+img : "kegan.png"
 role: other
 # date: 2025-09-01
-date: 2026-09-01
+date: 2026-05-01
 name : "Keagan Valentine" #name
 position: "Undergrad Intern" 
 social: 
