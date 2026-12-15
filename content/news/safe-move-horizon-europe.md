@@ -18,3 +18,4 @@ The LiTrans stream will model how people behave around other road users: near-mi
 Professor Farooq described being selected to lead the stream as a "powerful international endorsement" of the group's work over the past decade, and an opportunity to bring human-centred approaches to road safety.
 
 Read the [announcement from Toronto Metropolitan University](https://www.torontomu.ca/research/news-events/2026/11/horizon-europe-collaboration-to-support-tmu-research-into-active-urban-mobility/).
+The project runs from November 2026 to October 2030; see its [project page on CORDIS](https://cordis.europa.eu/project/id/101319217), the European Commission's database of EU-funded research.
