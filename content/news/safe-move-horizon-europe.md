@@ -3,9 +3,9 @@ title: "LiTrans to Lead Behavioural Modelling in Horizon Europe Project SAFE-MOV
 date: 2026-11-17
 draft: false
 description: "LiTrans joins SAFE-MOVE, a four-year Horizon Europe project on the safety of walking, cycling and micromobility, and will lead its behavioural modelling stream."
-image: /news/images/av_ped.png
+image: /news/images/bilal3.jpg
 ---
-{{< figure src="/news/images/av_ped.png" width="85%" caption="An immersive virtual street of the kind LiTrans uses to study how pedestrians behave around other road users." >}}
+{{< figure src="/news/images/bilal3.jpg" width="60%" caption="Professor Bilal Farooq will lead the behavioural modelling stream of SAFE-MOVE." >}}
 
 <!--more-->
 
