@@ -1,5 +1,5 @@
 ---
-title: "LiTrans to Lead Behavioural Modelling in Horizon Europe Project SAFE-MOVE"
+title: "Prof. Farooq Co-PI on a successful Horizon Europe Project (SAFE-MOVE)"
 date: 2026-11-17
 draft: false
 description: "LiTrans joins SAFE-MOVE, a four-year Horizon Europe project on the safety of walking, cycling and micromobility, and will lead its behavioural modelling stream."
