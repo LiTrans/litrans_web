@@ -1,6 +1,7 @@
 ---
 img: "IMG_3916.jpg"
 role: alumni
+date: 2020-08-20 # PhD defence
 name: "Lama Alfaseeh"
 position: PhD Student # PhD/MSc student, Professor, etc. leave blank if not applicable
 social: # enter your social media urls here, optional
