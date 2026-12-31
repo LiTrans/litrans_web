@@ -1,6 +1,7 @@
 ---
 img : "veronica.jpeg"
 role: alumni
+date: 2020-06-01 # graduated 2020 (month approximate)
 name : "Veronica Gluza"
 position: "Undergraduate Research Assistant, 2020"
 social: # enter your social media urls here, optional
